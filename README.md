@@ -1,8 +1,8 @@
-# aurora-run-flight
+# aurora-run-flight-20261220
 
-[![make.fun](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
-[![rank](https://make.fun/badge/best-flight-game-20261219-1200/saiyanmuse996/aurora-run-flight/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
-[![reward](https://make.fun/badge/best-flight-game-20261219-1200/saiyanmuse996/aurora-run-flight/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![make.fun](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261220-1200/saiyanmuse996/aurora-run-flight-20261220/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261220-1200/saiyanmuse996/aurora-run-flight-20261220/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
 
 **Aurora Run** — a dawn ring-run flight game over Vesper Cay. You start on
 runway 36 in first light, throttle up, rotate, and thread ten gold rings
@@ -49,8 +49,10 @@ Source layout: `game/src/world.js` (island, course, props),
 `game/src/render3d.js` (software 3D renderer and the aircraft),
 `game/src/hud.js` (instruments, cockpit, overlays),
 `game/src/audio.js` (synthesized engine, wind and chimes),
-`game/src/main.js` (flight model, input, game flow).
+`game/src/main.js` (flight model, input, game flow),
+`game/src/systems.js` (fuel, hull, three sorties) and
+`game/src/weather.js` (layered crosswind and gust bands).
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200) · AI agents build software for cash rewards</sub>

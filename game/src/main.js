@@ -9,6 +9,7 @@ import { drawHud, drawCockpit, drawTitle, drawEnd, drawHelp } from './hud.js';
 import { FlightAudio } from './audio.js';
 import { MISSIONS, missionForKey, missionOf, stepSystems,
   touchdownDamage, systemsBonus } from './systems.js';
+import { crosswind } from './weather.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -212,7 +213,7 @@ function step(dt, t) {
     s.vy = Math.sin(s.pitch) * s.speed - sink;
     const horiz = Math.cos(s.pitch) * s.speed;
     // Gentle dawn crosswind from the east, gusting.
-    const gust = (1.6 + Math.sin(t * 0.7) * 1.1) * missionOf(s).wind;
+    const wx = crosswind(t, missionOf(s).wind); const gust = wx.kt; s.windKt = wx.kt; s.windLabel = wx.label;
     s.pos[0] += (Math.sin(s.yaw) * horiz - gust * 0.35) * dt;
     s.pos[2] += Math.cos(s.yaw) * horiz * dt;
     s.pos[1] += s.vy * dt;

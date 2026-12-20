@@ -47,6 +47,7 @@ function freshState() {
     best: Number(localStorage.getItem('aurora-run-best') || 0),
     warnCooldown: 0, touchdownVy: 0,
     mission: 'ring', fuel: MISSIONS.ring.fuel, hull: 100, systemsPoints: 0,
+    windKt: 0, windLabel: 'LIGHT AIR',
   };
 }
 let s = freshState();
@@ -115,6 +116,15 @@ window.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+// Losing the window mid-flight should never cost a hull: hold position.
+window.addEventListener('blur', () => {
+  keys.clear();
+  mouse.active = false;
+  if (s.mode === 'fly' && s.started) {
+    s.mode = 'paused';
+    say('Paused — P to resume', 2.6);
+  }
+});
 canvas.addEventListener('mousemove', (e) => {
   mouse.x = e.clientX / W; mouse.y = e.clientY / H; mouse.active = true;
 });
